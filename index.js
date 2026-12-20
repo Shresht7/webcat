@@ -1,3 +1,5 @@
+import { JSDOM } from "jsdom"
+
 const url = "https://github.com/mozilla/readability"
 
 async function getWebContent(url) {
@@ -12,7 +14,8 @@ async function getWebContent(url) {
 
 async function main() {
 	const content = await getWebContent(url)
-	console.log(content)
+	const doc = new JSDOM(content)
+	console.log(doc)
 }
 
 main()
