@@ -24,7 +24,8 @@ async function main() {
 	const reader = new Readability(doc.window.document)
 	const article = reader.parse()
 
-	console.log(article)
+	// console.log(article)
+	console.log(article.textContent)
 }
 
 main()
