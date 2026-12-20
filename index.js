@@ -1,5 +1,6 @@
-import { JSDOM } from "jsdom"
 import { Readability } from "@mozilla/readability"
+import { JSDOM } from "jsdom"
+import createDOMPurify from "dompurify"
 
 async function getWebContent(url) {
 	const response = await fetch(url)
@@ -20,8 +21,11 @@ async function main() {
 	const url = args[0]
 
 	const content = await getWebContent(url)
-	const doc = new JSDOM(content)
-	const reader = new Readability(doc.window.document)
+	const window = new JSDOM(content).window
+
+	createDOMPurify(window).sanitize(window.document.documentElement, { IN_PLACE: true })
+
+	const reader = new Readability(window.document)
 	const article = reader.parse()
 
 	// console.log(article)
