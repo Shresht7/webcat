@@ -1,0 +1,12 @@
+{
+  "name": "webcat",
+  "version": "1.0.0",
+  "description": "Read the web-content at url",
+  "license": "MIT",
+  "author": "Shresht7",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
